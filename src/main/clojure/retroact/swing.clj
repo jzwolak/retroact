@@ -888,6 +888,11 @@
    :horizontal-unit-increment set-horizontal-unit-increment
    :on-vertical-scroll on-vertical-scroll
    :on-horizontal-scroll on-horizontal-scroll
+   ; The row header is the component at the left of the viewport. The row header scrolls vertically together with the
+   ; viewport view, and it does not scroll horizontally. A gutter of line numbers for a text area is an example.
+   ; A scroll pane has no row header viewport until a row header view is set. Thus the getter allows for nil.
+   :row-header-view {:set (fn set-row-header-view [c ctx component] (.setRowHeaderView ^JScrollPane c component))
+                     :get (fn get-row-header-view [c ctx] (some-> (.getRowHeader ^JScrollPane c) (.getView)))}
    :vertical-scroll-bar set-vertical-scroll-bar
    :vertical-scroll-bar-policy set-vertical-scroll-bar-policy
    :vertical-unit-increment set-vertical-unit-increment
